@@ -464,19 +464,21 @@ object NativeLibrary {
     @Keep
     @JvmStatic
     fun onEmulationStarted() {
-        sEmulationActivity.get()!!.onEmulationStarted()
+        // Tacto runs Switch games without Eden's EmulationActivity, so these
+        // UI callbacks must tolerate a cleared reference instead of crashing.
+        sEmulationActivity.get()?.onEmulationStarted()
     }
 
     @Keep
     @JvmStatic
     fun onEmulationStopped(status: Int) {
-        sEmulationActivity.get()!!.onEmulationStopped(status)
+        sEmulationActivity.get()?.onEmulationStopped(status)
     }
 
     @Keep
     @JvmStatic
     fun onProgramChanged(programIndex: Int) {
-        sEmulationActivity.get()!!.onProgramChanged(programIndex)
+        sEmulationActivity.get()?.onProgramChanged(programIndex)
     }
 
     /**
