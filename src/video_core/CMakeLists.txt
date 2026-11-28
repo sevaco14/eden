@@ -486,3 +486,4 @@ if (ANDROID AND ARCHITECTURE_arm64)
 endif()
 
 create_target_directory_groups(video_core)
+set_target_properties(video_core PROPERTIES CXX_SCAN_FOR_MODULES OFF)

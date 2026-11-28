@@ -1237,7 +1237,7 @@ add_library(core STATIC
     internal_network/socket_proxy.h
     internal_network/sockets.h
     internal_network/wifi_scanner.h
-    launch_timestamp_cache.cpp
+    # launch_timestamp_cache.cpp moved to core_json_modules below
     launch_timestamp_cache.h
     loader/deconstructed_rom_directory.cpp
     loader/deconstructed_rom_directory.h
@@ -1270,7 +1270,7 @@ add_library(core STATIC
     perf_stats.h
     play_time_manager.cpp
     play_time_manager.h
-    reporter.cpp
+    # reporter.cpp moved to core_json_modules below
     reporter.h
     tools/freezer.cpp
     tools/freezer.h
@@ -1385,3 +1385,14 @@ if (TRUE)
 endif()
 
 create_target_directory_groups(core)
+set_target_properties(core PROPERTIES CXX_SCAN_FOR_MODULES OFF)
+
+add_library(core_json_modules OBJECT
+    launch_timestamp_cache.cpp
+    reporter.cpp
+)
+target_link_libraries(core_json_modules PRIVATE common jacinth::jacinth)
+target_include_directories(core_json_modules PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/..)
+target_compile_definitions(core_json_modules PRIVATE ARCHITECTURE_arm64=1)
+target_sources(core PRIVATE $<TARGET_OBJECTS:core_json_modules>)
+add_dependencies(core core_json_modules)

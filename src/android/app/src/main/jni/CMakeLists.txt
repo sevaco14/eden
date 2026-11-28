@@ -23,8 +23,24 @@ add_library(yuzu-android SHARED
     android_config.cpp
     android_config.h
     native_input.cpp
+    # native_post_processing.cpp moved to yuzu_android_json_modules below
+)
+
+set_target_properties(yuzu-android PROPERTIES CXX_SCAN_FOR_MODULES OFF)
+
+add_library(yuzu_android_json_modules OBJECT
     native_post_processing.cpp
 )
+target_link_libraries(yuzu_android_json_modules PRIVATE Boost::algorithm Threads::Threads jacinth::jacinth)
+target_include_directories(yuzu_android_json_modules PRIVATE
+    ${CMAKE_SOURCE_DIR}/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/..
+    ${CMAKE_SOURCE_DIR}/.cache/cpm/simpleini/v4.25
+    ${CMAKE_SOURCE_DIR}/.cache/cpm/frozen/61dce5ae18/include
+)
+target_compile_definitions(yuzu_android_json_modules PRIVATE ARCHITECTURE_arm64=1 HAS_RESHADE)
+target_sources(yuzu-android PRIVATE $<TARGET_OBJECTS:yuzu_android_json_modules>)
+add_dependencies(yuzu-android yuzu_android_json_modules)
 
 set_property(TARGET yuzu-android PROPERTY IMPORTED_LOCATION ${FFmpeg_LIBRARY_DIR})
 
